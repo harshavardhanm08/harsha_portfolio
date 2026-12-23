@@ -87,9 +87,11 @@ function PostProcessingEffects({
 function SceneLifecycle({
   containerRef,
   onSceneReady,
+  onContextLost,
 }: {
   containerRef: React.RefObject<HTMLDivElement | null>;
   onSceneReady: () => void;
+  onContextLost: () => void;
 }) {
   const { gl, scene, camera, setFrameloop, setSize } = useThree();
   const frameCountRef = useRef(0);
@@ -125,6 +127,19 @@ function SceneLifecycle({
 
     return () => observer.disconnect();
   }, [gl, scene, camera, setSize, containerRef]);
+
+  // Attach context-loss listener inside useEffect so StrictMode unmount removes it cleanly
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      onContextLost();
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost, false);
+    return () => {
+      canvas.removeEventListener('webglcontextlost', handleContextLost, false);
+    };
+  }, [gl, onContextLost]);
 
   // Always start in running ('always') mode; only pause after first frame if tab is truly hidden
   useEffect(() => {
@@ -202,20 +217,9 @@ export default function NeuralUniverseCanvas({
           frameloop="always"
           style={{ width: '100%', height: '100%', display: 'block' }}
           onCreated={({ gl }) => {
-            const ctx = gl?.getContext();
-            if (!ctx) {
+            if (!gl?.getContext()) {
               setWebglFailed(true);
-              return;
             }
-            const canvas = gl.domElement;
-            canvas.addEventListener(
-              'webglcontextlost',
-              (e) => {
-                e.preventDefault();
-                setWebglFailed(true);
-              },
-              false
-            );
           }}
           gl={{
             antialias: !env.isMobile,
@@ -230,7 +234,11 @@ export default function NeuralUniverseCanvas({
           <pointLight position={[5, 4, 5]} intensity={1.0} color="#22d3ee" />
           <pointLight position={[-5, -3, 3]} intensity={0.85} color="#8b5cf6" />
 
-          <SceneLifecycle containerRef={containerRef} onSceneReady={onSceneReady} />
+          <SceneLifecycle
+            containerRef={containerRef}
+            onSceneReady={onSceneReady}
+            onContextLost={() => setWebglFailed(true)}
+          />
 
           <CameraRig
             scrollProgressRef={scrollProgressRef}
