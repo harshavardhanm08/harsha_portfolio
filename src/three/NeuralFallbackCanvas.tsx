@@ -1,19 +1,27 @@
 import { useEffect, useRef } from 'react';
 
+interface NeuralFallbackCanvasProps {
+  onSceneReady?: () => void;
+}
+
 /**
  * Pure 2D-canvas 3D-projected Neural Network fallback.
- * Guarantees the living neural network is always visible even when WebGL is blocked or unavailable.
+ * Used ONLY when WebGL is genuinely unavailable or context creation fails.
  */
-export function NeuralFallbackCanvas() {
+export function NeuralFallbackCanvas({ onSceneReady }: NeuralFallbackCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      onSceneReady?.();
+      return;
+    }
 
     let rafId = 0;
+    let signaledReady = false;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: 0, y: 0 };
@@ -30,7 +38,6 @@ export function NeuralFallbackCanvas() {
     window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-    // Generate Fibonacci sphere nodes
     const count = 110;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     const nodes = Array.from({ length: count }, (_, i) => {
@@ -73,7 +80,6 @@ export function NeuralFallbackCanvas() {
         };
       });
 
-      // Draw synapse connections
       for (let i = 0; i < count; i++) {
         for (let j = i + 1; j < count; j++) {
           const dx = projected[i].px - projected[j].px;
@@ -81,8 +87,8 @@ export function NeuralFallbackCanvas() {
           const distSq = dx * dx + dy * dy;
           if (distSq < 5800) {
             ctx.strokeStyle = projected[i].isCyan
-              ? 'rgba(34, 211, 238, 0.16)'
-              : 'rgba(139, 92, 246, 0.16)';
+              ? 'rgba(34, 211, 238, 0.18)'
+              : 'rgba(139, 92, 246, 0.18)';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(projected[i].px, projected[i].py);
@@ -92,13 +98,17 @@ export function NeuralFallbackCanvas() {
         }
       }
 
-      // Draw nodes
       for (const p of projected) {
         const r = Math.max(1.5, (p.z + 1.5) * 1.6);
         ctx.fillStyle = p.isCyan ? 'rgba(34, 211, 238, 0.85)' : 'rgba(167, 139, 250, 0.85)';
         ctx.beginPath();
         ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      if (!signaledReady) {
+        signaledReady = true;
+        onSceneReady?.();
       }
 
       rafId = requestAnimationFrame(render);
@@ -110,13 +120,13 @@ export function NeuralFallbackCanvas() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, []);
+  }, [onSceneReady]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none bg-[#050810]"
+      className="neural-canvas-stage"
     />
   );
 }

@@ -36,6 +36,7 @@ export default function App() {
   const pulseTimeRef = useRef(-10000);
   const [activeRingIndex, setActiveRingIndex] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const [sceneReady, setSceneReady] = useState(false);
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
@@ -65,6 +66,10 @@ export default function App() {
     };
   }, []);
 
+  const handleSceneReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
+
   const handlePreloaderComplete = useCallback(() => {
     ScrollTrigger.refresh();
   }, []);
@@ -75,16 +80,18 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-transparent text-slate-100">
-      <Preloader onComplete={handlePreloaderComplete} />
       <CursorGlow enabled={!env.isTouch && !env.prefersReducedMotion} />
 
-      {/* Eagerly-mounted 3D Neural Universe so it renders immediately behind the AI portal */}
+      {/* Eagerly-mounted 3D Neural Universe behind the preloader and all page content */}
       <NeuralUniverseCanvas
         env={env}
         scrollProgressRef={scrollProgressRef}
         activeRingIndex={activeRingIndex}
         pulseTimeRef={pulseTimeRef}
+        onSceneReady={handleSceneReady}
       />
+
+      <Preloader sceneReady={sceneReady} onComplete={handlePreloaderComplete} />
 
       <div className="relative z-10">
         <Navbar activeSection={activeSection} />

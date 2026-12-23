@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -38,11 +38,24 @@ export function CameraRig({
 
   const targetPos = useMemo(() => new THREE.Vector3(), []);
   const targetLook = useMemo(() => new THREE.Vector3(), []);
-  const currentLook = useMemo(() => new THREE.Vector3(-1.25, 0, 0), []);
+  const currentLook = useMemo(() => new THREE.Vector3(-1.1, 0, 0), []);
   const pA = useMemo(() => new THREE.Vector3(), []);
   const pB = useMemo(() => new THREE.Vector3(), []);
   const lA = useMemo(() => new THREE.Vector3(), []);
   const lB = useMemo(() => new THREE.Vector3(), []);
+
+  // Frame the hero composition synchronously on mount before the first painted frame
+  useLayoutEffect(() => {
+    const hero = STATIONS[0];
+    const startX = isMobile ? hero.pos[0] * 0.15 : hero.pos[0];
+    const startZ = isMobile ? hero.pos[2] + 2.2 : hero.pos[2];
+    const lookX = isMobile ? hero.lookAt[0] * 0.15 : hero.lookAt[0];
+
+    camera.position.set(startX, hero.pos[1], startZ);
+    currentLook.set(lookX, hero.lookAt[1], hero.lookAt[2]);
+    camera.lookAt(currentLook);
+    camera.updateProjectionMatrix();
+  }, [camera, currentLook, isMobile]);
 
   useFrame((state) => {
     const t = prefersReducedMotion ? 0 : Math.min(1, Math.max(0, scrollProgressRef.current));

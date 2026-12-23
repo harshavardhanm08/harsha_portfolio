@@ -28,6 +28,26 @@
   }
 }
 
+/* Guaranteed full-viewport stage for 3D Canvas before Tailwind utilities load */
+.neural-canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  background-color: #050810;
+  overflow: hidden;
+}
+
+.neural-canvas-stage > div,
+.neural-canvas-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
 /* Glassmorphism Panel — high-contrast dark backing for effortless text legibility */
 .glass-panel {
   background: rgba(5, 8, 16, 0.88);

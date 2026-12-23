@@ -1,48 +1,83 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { profile } from '../data/profile';
 
 interface PreloaderProps {
+  sceneReady: boolean;
   onComplete: () => void;
 }
 
-export function Preloader({ onComplete }: PreloaderProps) {
+export function Preloader({ sceneReady, onComplete }: PreloaderProps) {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [minElapsed, setMinElapsed] = useState(false);
+  const completedRef = useRef(false);
+  const sceneReadyRef = useRef(sceneReady);
+  sceneReadyRef.current = sceneReady;
 
+  // Mount-only timer: ramps progress to 92% and enforces minimum 380ms display + 3000ms safety ceiling
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setVisible(false);
-      onComplete();
+      if (!completedRef.current) {
+        completedRef.current = true;
+        onComplete();
+      }
       return;
     }
 
     const start = performance.now();
-    const duration = 750;
+    const minDuration = 380;
     let rafId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const next = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(next);
-      if (next < 100) {
+      if (elapsed >= minDuration) {
+        setMinElapsed(true);
+      }
+      const next = Math.min(92, Math.round((elapsed / minDuration) * 92));
+      setProgress((prev) => (sceneReadyRef.current ? 100 : Math.max(prev, next)));
+      if (elapsed < minDuration) {
         rafId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setVisible(false);
-          onComplete();
-        }, 140);
       }
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+
+    const safetyTimer = setTimeout(() => {
+      setProgress(100);
+      setVisible(false);
+      if (!completedRef.current) {
+        completedRef.current = true;
+        onComplete();
+      }
+    }, 3000);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(safetyTimer);
+    };
   }, [onComplete]);
+
+  // Dismiss immediately once BOTH the 3D scene has painted real frames AND minimum display elapsed
+  useEffect(() => {
+    if (sceneReady && minElapsed && visible) {
+      setProgress(100);
+      setVisible(false);
+      if (!completedRef.current) {
+        completedRef.current = true;
+        onComplete();
+      }
+    }
+  }, [sceneReady, minElapsed, visible, onComplete]);
 
   const handleSkip = () => {
     setVisible(false);
-    onComplete();
+    if (!completedRef.current) {
+      completedRef.current = true;
+      onComplete();
+    }
   };
 
   return (
@@ -52,14 +87,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050810] px-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050810]/80 backdrop-blur-md px-6"
           role="status"
           aria-label="Loading Neural Universe"
         >
           <div className="relative flex flex-col items-center w-full max-w-sm space-y-6 text-center">
-            {/* Neural Constellation Emblem matching the 3D Core */}
             <div className="relative flex h-20 w-20 items-center justify-center">
               <motion.svg
                 viewBox="0 0 80 80"
