@@ -79,6 +79,31 @@
   scrollbar-width: none;
 }
 
+@keyframes cert-stream {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cert-stream-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  will-change: transform;
+  animation: cert-stream var(--cert-duration, 48s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-stream-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
 /* Accent Gradient Text */
 .text-gradient-ai {
   background: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);

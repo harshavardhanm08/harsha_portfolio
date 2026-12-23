@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Award, ArrowUpRight, LayoutGrid, GalleryHorizontalEnd } from 'lucide-react';
 import { profile, type CertificationItem } from '../data/profile';
 import { Reveal, SectionHeader } from './MotionPrimitives';
@@ -9,7 +9,6 @@ const CERT_FILTERS: CertFilter[] = ['All', 'AI & ML', 'Cloud & Data', 'Programmi
 export function CertificationsSection() {
   const [filter, setFilter] = useState<CertFilter>('All');
   const [viewMode, setViewMode] = useState<'stream' | 'grid'>('stream');
-  const trackRef = useRef<HTMLDivElement>(null);
 
   const items =
     filter === 'All'
@@ -17,33 +16,7 @@ export function CertificationsSection() {
       : profile.certifications.filter((c) => c.category === filter);
 
   const loopItems = [...items, ...items];
-
-  useEffect(() => {
-    if (viewMode !== 'stream') return;
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollLeft = 0;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    let rafId = 0;
-    const speed = 0.65;
-
-    const tick = () => {
-      if (track.scrollWidth > track.clientWidth) {
-        track.scrollLeft += speed;
-        const half = track.scrollWidth / 2;
-        if (track.scrollLeft >= half) {
-          track.scrollLeft -= half;
-        }
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [filter, viewMode]);
+  const durationSeconds = Math.max(14, items.length * 3.2);
 
   const renderCard = (cert: CertificationItem, key: string, isStreamCard: boolean) => {
     const CardTag = cert.pdfPath ? 'a' : 'div';
@@ -56,7 +29,7 @@ export function CertificationsSection() {
         key={key}
         {...linkProps}
         className={`glass-panel glass-panel-hover group flex items-start justify-between gap-4 rounded-2xl p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-          isStreamCard ? 'w-[285px] sm:w-[325px] shrink-0' : 'h-full'
+          isStreamCard ? 'w-[270px] sm:w-[325px] shrink-0' : 'h-full'
         }`}
       >
         <div className="flex items-start gap-3.5">
@@ -146,11 +119,16 @@ export function CertificationsSection() {
 
         {viewMode === 'stream' ? (
           <div
-            ref={trackRef}
-            className="no-scrollbar flex gap-5 overflow-hidden pb-4"
+            className="overflow-hidden pb-4"
             aria-label="Certifications scrolling stream"
           >
-            {loopItems.map((cert, idx) => renderCard(cert, `${cert.id}-${idx}`, true))}
+            <div
+              key={filter}
+              className="cert-stream-track"
+              style={{ '--cert-duration': `${durationSeconds}s` } as CSSProperties}
+            >
+              {loopItems.map((cert, idx) => renderCard(cert, `${cert.id}-${idx}`, true))}
+            </div>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
