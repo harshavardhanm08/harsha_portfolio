@@ -71,6 +71,8 @@ export const PLACEHOLDERS = {
   SALES_FORECAST_REPO_URL: '',
   HARXORA_LIVE_URL: 'https://harxora-vibez.harshas.workers.dev/',
   HARXORA_REPO_URL: 'https://github.com/harshavardhanm08/harxora-vibez',
+  STUDYAI_LIVE_URL: 'https://harxora-studyai.onrender.com',
+  STUDYAI_REPO_URL: 'https://github.com/harshavardhanm08/harxora-studyai',
   WEATHER_LIVE_URL: '',
   WEATHER_REPO_URL: '',
 } as const;
@@ -192,6 +194,22 @@ export const profile = {
     },
   ] satisfies SkillGroup[],
   projects: [
+    {
+      id: 'harxora-studyai',
+      title: 'Harxora StudyAI',
+      tagline: 'Ask your notes. Get answers with sources.',
+      category: ['AI & ML'],
+      problem:
+        'Before exams the answer is buried in hundreds of pages of notes, and generic chatbots invent confident wrong answers instead of citing the source.',
+      built:
+        'RAG study assistant: upload study PDFs and chat with them — every answer streams in with inline citations to the exact document and page, a source panel shows the retrieved passage with relevance score, and quiz mode generates MCQs from your own material. Honest refusal when the documents do not cover a question. Designed in Figma, deployed on Render with Docker and CI.',
+      flowSteps: ['Upload PDF', 'Chunk & Embed', 'Retrieve', 'Answer + Cite', 'Quiz'],
+      techStack: ['Python', 'FastAPI', 'Gemini API', 'RAG', 'Embeddings', 'SQLite', 'Docker'],
+      image: './assets/projects/harxora-studyai.jpg',
+      imageAlt: 'Harxora StudyAI interface with document library, cited chat answers and source panel',
+      liveUrl: PLACEHOLDERS.STUDYAI_LIVE_URL,
+      repoUrl: PLACEHOLDERS.STUDYAI_REPO_URL,
+    },
     {
       id: 'edu2employ',
       title: 'Edu2Employ',
