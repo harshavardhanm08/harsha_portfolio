@@ -73,8 +73,8 @@ export const PLACEHOLDERS = {
   HARXORA_REPO_URL: 'https://github.com/harshavardhanm08/harxora-vibez',
   STUDYAI_LIVE_URL: 'https://harxora-studyai.onrender.com',
   STUDYAI_REPO_URL: 'https://github.com/harshavardhanm08/harxora-studyai',
-  WEATHER_LIVE_URL: '',
-  WEATHER_REPO_URL: '',
+  WEATHER_LIVE_URL: 'https://harxora-weather.harshas.workers.dev',
+  WEATHER_REPO_URL: 'https://github.com/harshavardhanm08/harxora-weather',
 } as const;
 
 export const profile = {
@@ -303,17 +303,17 @@ export const profile = {
       repoUrl: PLACEHOLDERS.HARXORA_REPO_URL,
     },
     {
-      id: 'weather-app',
-      title: 'Weather App',
-      tagline: 'Real-Time Forecast Interface',
+      id: 'harxora-weather',
+      title: 'Harxora Weather',
+      tagline: 'Your sky, beautifully forecast.',
       category: ['Web & PWA'],
       problem:
-        'Surfacing live atmospheric metrics cleanly across viewports using external REST APIs.',
+        'Standard weather apps often rely on static interfaces, API keys, and online-only access.',
       built:
-        'Responsive weather application powered by the OpenWeather REST API with real-time conditions and forecast views.',
-      techStack: ['JavaScript', 'OpenWeather API', 'HTML5', 'CSS3'],
-      image: './assets/projects/weather-app.jpg',
-      imageAlt: 'Glass weather cards over a cosmic sky with 3D sun and cloud icons and temperature graph',
+        'Your sky, beautifully forecast. A weather PWA with a living animated sky that changes with real conditions — live weather, hourly and 7-day forecasts, air quality, city search, geolocation, and offline support. No API keys.',
+      techStack: ['React', 'TypeScript', 'Vite', 'PWA', 'Open-Meteo API', 'Cloudflare'],
+      image: './assets/projects/harxora-weather.jpg',
+      imageAlt: 'Harxora Weather PWA interface with living animated sky and forecast cards',
       liveUrl: PLACEHOLDERS.WEATHER_LIVE_URL,
       repoUrl: PLACEHOLDERS.WEATHER_REPO_URL,
     },
