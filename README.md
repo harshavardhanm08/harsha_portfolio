@@ -59,19 +59,21 @@ single typed data file.
 
 ## Featured Projects
 
-| Project | What it is | Stack |
-| --- | --- | --- |
-| **[Harxora StudyAI](https://harxora-studyai.onrender.com)** | RAG study assistant — upload PDFs, get streamed answers with exact page citations, quiz yourself from your own notes | Python, FastAPI, Gemini, RAG, Embeddings, SQLite, Docker |
-| **Edu2Employ** | Placement platform connecting students, institution, industries, and faculty mentors | Next.js, TypeScript, PostgreSQL, Prisma, Supabase |
-| **PIMS** | Public Issue Management System | HTML5, CSS3, JavaScript |
-| **FitLife Pro** | Fitness platform with charts and cloud sync | JavaScript, Tailwind CSS, Chart.js, Firebase |
-| **AI Resume Screening & Ticket Classification** | TF-IDF + logistic regression NLP classifiers | Python, Streamlit, Scikit-learn |
-| **Sales Forecasting Dashboard** | Time-series forecasting with Prophet | Python, Prophet, Plotly, Streamlit |
-| **Harxora Vibez** | Offline-first music player PWA | JavaScript, IndexedDB, Web Audio API |
-| **[Harxora Weather](https://harxora-weather.harshas.workers.dev)** | Weather PWA with a living animated sky, hourly/7-day forecasts, AQI, offline support — no API keys | React, TypeScript, Vite, PWA, Open-Meteo, Cloudflare |
+| Project | What it is | Stack | Links |
+| --- | --- | --- | --- |
+| **Harxora StudyAI** | RAG study assistant — upload PDFs, get streamed answers with exact page citations, quiz yourself from your own notes | Python, FastAPI, Gemini, RAG, Embeddings, SQLite, Docker | [Live](https://harxora-studyai.onrender.com) · [GitHub](https://github.com/harshavardhanm08/harxora-studyai) |
+| **Edu2Employ** | Placement platform connecting students, institution, industries, and faculty mentors | Next.js, TypeScript, PostgreSQL, Prisma, Supabase | — |
+| **PIMS** | Public Issue Management System — report and track civic issues | HTML5, CSS3, JavaScript | [Live](https://public-issue-management-system.pages.dev/) · [GitHub](https://github.com/harshavardhanm08/PIMS-Public-Issue-Management-System) |
+| **FitLife Pro** | AI-powered fitness and diet coach with charts and cloud sync | JavaScript, Tailwind CSS, Chart.js, Firebase | [Live](https://fitlife-pro-web.netlify.app/) |
+| **AI Resume Screening & Ticket Classification** | TF-IDF + logistic regression NLP classifiers | Python, Streamlit, Scikit-learn | — |
+| **Sales Forecasting Dashboard** | Time-series forecasting with Prophet | Python, Prophet, Plotly, Streamlit | — |
+| **Harxora Vibez** | Offline-first music player PWA | JavaScript, IndexedDB, Web Audio API | [Live](https://harxora-vibez.harshas.workers.dev/) · [GitHub](https://github.com/harshavardhanm08/harxora-vibez) |
+| **Harxora Weather** | Weather PWA with a living animated sky, hourly/7-day forecasts, AQI, offline support — no API keys | React, TypeScript, Vite, PWA, Open-Meteo, Cloudflare | [Live](https://harxora-weather.harshas.workers.dev) · [GitHub](https://github.com/harshavardhanm08/harxora-weather) |
+| **2048 Web Game** | Classic 2048 puzzle in the browser | JavaScript, HTML5, CSS3 | [Live](https://harshavardhanm08.github.io/2048-web-game/) · [GitHub](https://github.com/harshavardhanm08/2048-web-game) |
+| **Neon Tic Tac Toe** | Tic Tac Toe with minimax AI opponent | JavaScript, Minimax, HTML5, CSS3 | [Live](https://harshavardhanm08.github.io/neon-tic-tac-toe-web-game/) · [GitHub](https://github.com/harshavardhanm08/neon-tic-tac-toe-web-game) |
+| **Rock Paper Scissors** | Responsive browser game | JavaScript, HTML5, CSS3 | [Live](https://harshavardhanm08.github.io/rock-paper-scissors-web-game/) · [GitHub](https://github.com/harshavardhanm08/rock-paper-scissors-web-game) |
 
-Plus browser games (2048, Neon Tic Tac Toe with minimax AI, Rock Paper
-Scissors) — all filterable by category on the site: **AI & ML**,
+All projects are filterable by category on the site: **AI & ML**,
 **Web & PWA**, **Games**.
 
 ## Tech Stack
