@@ -1,31 +1,146 @@
+<div align="center">
+
 # Harsha Vardhan Maradana — Neural Universe Portfolio
 
-A 3D interactive personal portfolio built with **React, TypeScript, Vite, TailwindCSS, Three.js (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`), GSAP ScrollTrigger, and Framer Motion**.
+**An AI-era 3D portfolio: a living neural universe you scroll through.**
 
-## Features
+[![Live Site](https://img.shields.io/badge/Live-harsha--portfolio.pages.dev-22d3ee?style=for-the-badge)](https://harsha-portfolio.pages.dev)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Vite](https://img.shields.io/badge/Vite-6-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 
-- **Neural Universe 3D Background**: Instanced neural core (420 nodes on desktop, 220 on mobile) with synapse connections, cursor-proximity glow, 4 interactive skill orbit rings, starfield, and data-stream particles.
-- **Scroll-Driven Camera Choreography**: GSAP ScrollTrigger drives smooth damped camera flight across 7 stations (`Hero → About → Skills → Projects → Roadmap → Experience/Certifications → Contact`).
-- **Single-Config Data**: All personal facts, projects, skills, roadmap stages, experience, and certifications live in `src/data/profile.ts`.
-- **Performance & Accessibility**: Lazy-loaded 3D canvas after first paint, capped DPR (`1.75` desktop / `1.25` mobile), pauses rendering when tab is hidden, respects `prefers-reduced-motion`, and falls back gracefully if WebGL is unavailable.
+**[🌐 Visit the live portfolio](https://harsha-portfolio.pages.dev)** ·
+[LinkedIn](https://www.linkedin.com/in/harshavardhan-maradana/) ·
+[GitHub](https://github.com/harshavardhanm08) ·
+[LeetCode](https://leetcode.com/u/C8Pj37jMGX/) ·
+[CodeChef](https://www.codechef.com/users/harsha_812)
 
-## Local Development
+</div>
+
+---
+
+## About
+
+I'm **Harsha Vardhan Maradana**, a B.Tech CSE–AI student at Vignan's
+Institute of Information Technology, Visakhapatnam (2024–2028), building
+towards becoming an **AI engineer** — a software engineer who ships
+reliable AI features.
+
+This portfolio is itself one of the projects: instead of a static page,
+it's a scroll-driven 3D neural universe. As you scroll through Hero →
+About → Skills → Projects → Roadmap → Certifications → Contact, the
+camera flies through a neural core with orbiting skill rings, synapse
+connections, and a starfield — while every fact on the page comes from a
+single typed data file.
+
+## Highlights
+
+- 🧠 **Neural Universe 3D background** — instanced neural core
+  (420 nodes desktop / 220 mobile), synapse connections, cursor-proximity
+  glow, 4 interactive skill orbit rings, starfield, and data-stream
+  particles, built with React Three Fiber + drei + postprocessing.
+- 🎥 **Scroll-driven camera choreography** — GSAP ScrollTrigger flies
+  the camera across 7 stations with damped, cinematic motion; Framer
+  Motion handles section reveals.
+- 🗂️ **Single-config data** — projects, skills, roadmap, certifications,
+  and profiles all live in `src/data/profile.ts`. Updating the site
+  means editing one file.
+- ⚡ **Performance & accessibility** — lazy-loaded 3D canvas after first
+  paint, capped device pixel ratio (1.75 desktop / 1.25 mobile),
+  rendering pauses when the tab is hidden, `prefers-reduced-motion`
+  respected, graceful fallback if WebGL is unavailable, and a canvas
+  fallback for weaker devices.
+- 📱 **Fully responsive** — mobile-tuned node counts, touch-friendly
+  layout, and sticky-header-aware smooth scrolling with active-section
+  tracking.
+- ✉️ **Working contact form** via Formspree, plus SEO/Open Graph meta
+  for clean link previews.
+
+## Featured Projects
+
+| Project | What it is | Stack |
+| --- | --- | --- |
+| **[Harxora StudyAI](https://harxora-studyai.onrender.com)** | RAG study assistant — upload PDFs, get streamed answers with exact page citations, quiz yourself from your own notes | Python, FastAPI, Gemini, RAG, Embeddings, SQLite, Docker |
+| **Edu2Employ** | Placement platform connecting students, institution, industries, and faculty mentors | Next.js, TypeScript, PostgreSQL, Prisma, Supabase |
+| **PIMS** | Public Issue Management System | HTML5, CSS3, JavaScript |
+| **FitLife Pro** | Fitness platform with charts and cloud sync | JavaScript, Tailwind CSS, Chart.js, Firebase |
+| **AI Resume Screening & Ticket Classification** | TF-IDF + logistic regression NLP classifiers | Python, Streamlit, Scikit-learn |
+| **Sales Forecasting Dashboard** | Time-series forecasting with Prophet | Python, Prophet, Plotly, Streamlit |
+| **Harxora Vibez** | Offline-first music player PWA | JavaScript, IndexedDB, Web Audio API |
+| **[Harxora Weather](https://harxora-weather.harshas.workers.dev)** | Weather PWA with a living animated sky, hourly/7-day forecasts, AQI, offline support — no API keys | React, TypeScript, Vite, PWA, Open-Meteo, Cloudflare |
+
+Plus browser games (2048, Neon Tic Tac Toe with minimax AI, Rock Paper
+Scissors) — all filterable by category on the site: **AI & ML**,
+**Web & PWA**, **Games**.
+
+## Tech Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript, Vite 6 |
+| 3D / Motion | Three.js, @react-three/fiber, @react-three/drei, @react-three/postprocessing, GSAP ScrollTrigger, Framer Motion |
+| Styling | Tailwind CSS 4 |
+| Icons / Forms | Lucide React, Formspree |
+| Hosting | Cloudflare Pages |
+
+## Project Structure
+
+```text
+src/
+├── data/profile.ts        # All content: projects, skills, roadmap, certs
+├── components/            # About, Skills, Projects, Roadmap, Contact, ...
+├── three/                 # NeuralCore, OrbitRings, CameraRig, Starfield, ...
+├── hooks/                 # Environment / capability detection
+├── App.tsx                # Page composition
+└── main.tsx               # Entry point
+public/
+└── assets/projects/       # Project cover artwork
+```
+
+## Run Locally
 
 ```bash
+git clone https://github.com/harshavardhanm08/harsha_portfolio.git
+cd harsha_portfolio
 npm install
 npm run dev
 ```
 
-## Production Build
+Production build:
 
 ```bash
-npm run build
-npm run preview
+npm run build     # type-checks, then outputs static files to dist/
+npm run preview   # preview the production build locally
 ```
 
 ## Deployment
 
-### GitHub Pages / Static Hosting
-1. Run `npm run build` — outputs static files to `dist/`.
-2. `vite.config.ts` uses `base: './'` so assets resolve cleanly on GitHub Pages subpaths (`https://<user>.github.io/<repo>/`) and custom domains.
-3. Deploy the `dist/` directory to GitHub Pages, Vercel, or Netlify.
+Deployed on **Cloudflare Pages** (Git-connected — every push to `main`
+redeploys automatically):
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- No environment variables required
+
+`vite.config.ts` uses `base: './'`, so the build also works on GitHub
+Pages subpaths and other static hosts.
+
+## Roadmap
+
+Currently on a structured path to AI engineering: software foundations →
+ML essentials → deep learning & transformers (PyTorch) → LLM/RAG systems
+→ agents → production LLMOps. The portfolio's Roadmap section tracks the
+stages live.
+
+---
+
+<div align="center">
+
+Built by **Harsha Vardhan Maradana** · Visakhapatnam, India
+
+[Live Site](https://harsha-portfolio.pages.dev) ·
+[LinkedIn](https://www.linkedin.com/in/harshavardhan-maradana/) ·
+[GitHub](https://github.com/harshavardhanm08)
+
+</div>
