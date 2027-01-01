@@ -51,6 +51,13 @@ export interface CodingProfile {
   streakNote: string;
 }
 
+export interface CodingAchievement {
+  title: string;
+  detail: string;
+  linkLabel?: string;
+  linkUrl?: string;
+}
+
 /**
  * Marked Placeholders — fill these in when ready.
  * Never fabricate URLs.
@@ -75,6 +82,8 @@ export const PLACEHOLDERS = {
   STUDYAI_REPO_URL: 'https://github.com/harshavardhanm08/harxora-studyai',
   WEATHER_LIVE_URL: 'https://harxora-weather.harshas.workers.dev',
   WEATHER_REPO_URL: 'https://github.com/harshavardhanm08/harxora-weather',
+  JALA_SARATHI_LIVE_URL: 'https://jala-sarathi.vercel.app/',
+  JALA_SARATHI_REPO_URL: 'https://github.com/harshavardhanm08/jala-sarathi',
 } as const;
 
 export const profile = {
@@ -99,10 +108,10 @@ export const profile = {
     resumePdf: PLACEHOLDERS.RESUME_PDF_URL,
   },
   about: {
-    text: "I'm Harsha Vardhan Maradana, a third-year B.Tech student in Computer Science & Engineering (Artificial Intelligence) at Vignan's Institute of Information Technology, Visakhapatnam. I don't just study AI — I build with it. From Semester 5, I've been shipping real-world systems: Edu2Employ, a placement platform connecting students, faculty mentors, my institution and industries; PIMS, a civic platform for reporting and tracking public issues; and FitLife Pro, an AI-powered fitness and diet coach. Across 9+ independent projects — full-stack apps, offline-first PWAs, ML/NLP dashboards and forecasting systems — I've learned to take an idea from a blank editor to a deployed product. Behind the projects is discipline: I've maintained an ongoing daily problem-solving streak on LeetCode and CodeChef since April, because strong DSA is the foundation every AI engineer stands on. Now I'm on a focused path to becoming an AI engineer — mastering Python backends, machine learning, LLM applications, RAG systems and AI agents, one shipped project at a time. My goal is simple: build intelligent software that solves real problems for real people.",
+    text: "I'm Harsha Vardhan Maradana, a third-year B.Tech student in Computer Science & Engineering (Artificial Intelligence) at Vignan's Institute of Information Technology, Visakhapatnam. I don't just study AI — I build with it. From Semester 5, I've been shipping real-world systems: Jala Sarathi, a voice-first companion for Andhra Pradesh fisherfolk; Edu2Employ, a placement platform connecting students, faculty mentors, my institution and industries; PIMS, a civic platform for reporting and tracking public issues; and FitLife Pro, an AI-powered fitness and diet coach. Across 12 projects — full-stack apps, offline-first PWAs, ML/NLP dashboards and forecasting systems — I've learned to take an idea from a blank editor to a deployed product. Behind the projects is discipline: I've maintained an ongoing daily problem-solving streak on LeetCode and CodeChef since April, because strong DSA is the foundation every AI engineer stands on. Now I'm on a focused path to becoming an AI engineer — mastering Python backends, machine learning, LLM applications, RAG systems and AI agents, one shipped project at a time. My goal is simple: build intelligent software that solves real problems for real people.",
     stats: [
-      { label: 'Independent Projects', value: 9, suffix: '+' },
-      { label: 'Ongoing Coding Streak', value: 8, suffix: '+ mo' },
+      { label: 'Projects', value: 10, suffix: '+' },
+      { label: 'Ongoing Coding Streak', value: 9, suffix: '+ mo' },
       { label: 'Certifications', value: 10, suffix: '+' },
       { label: 'B.Tech CSE–AI', value: 6, prefix: 'Sem ', suffix: '' },
     ],
@@ -194,6 +203,22 @@ export const profile = {
     },
   ] satisfies SkillGroup[],
   projects: [
+    {
+      id: 'jala-sarathi',
+      title: 'Jala Sarathi',
+      tagline: 'Can I go to sea today? Ask by voice.',
+      category: ['AI & ML', 'Web & PWA'],
+      problem:
+        'Andhra Pradesh fisherfolk need marine, market, and fisheries-governance guidance before dawn, but official information is fragmented and often not available in simple Telugu or Tenglish voice form.',
+      built:
+        'Production-ready voice-first companion for Andhra Pradesh fisherfolk: ask in Telugu, Tenglish, or English and one voice agent routes the question to Marine, Market, or Fisheries Governance specialists. Includes live marine guidance with official-warning priority, clearly labelled demo fish-price and buyer-offer comparison, scheme guidance, voice-raised tickets with tracking, conversation memory, officer review, and offline-ready SOS guidance — with no citizen login and no Aadhaar, bank, or raw-voice storage. Built for AGENTRON Hackathon 2K26, where it secured 1st place.',
+      flowSteps: ['Ask by Voice', 'Route Intent', 'Specialist Answer', 'Voice + Text', 'Ticket / SOS'],
+      techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Sarvam AI', 'Gemini', 'Open-Meteo', 'PWA', 'Vercel'],
+      image: './assets/projects/jala-sarathi.jpg',
+      imageAlt: 'Jala Sarathi voice companion for Andhra Pradesh fisherfolk with harbour, fishing boat, voice waves, and marine, market, and governance specialists',
+      liveUrl: PLACEHOLDERS.JALA_SARATHI_LIVE_URL,
+      repoUrl: PLACEHOLDERS.JALA_SARATHI_REPO_URL,
+    },
     {
       id: 'harxora-studyai',
       title: 'Harxora StudyAI',
@@ -370,7 +395,7 @@ export const profile = {
       title: 'Python & Software Foundations',
       status: 'Done',
       skills: ['Python', 'Data Structures & Algorithms', 'Git & GitHub', 'SQL'],
-      proofProject: '8-Month Daily DSA Streak + Full-Stack Foundations',
+      proofProject: '9-Month Daily DSA Streak + Full-Stack Foundations',
       summary: 'Strong algorithmic problem-solving, clean modular code, and relational data modeling.',
     },
     {
@@ -439,6 +464,12 @@ export const profile = {
     ] satisfies CodingProfile[],
     achievements: [
       {
+        title: '1st Place — AGENTRON Hackathon 2K26',
+        detail: 'Secured 1st place with Team Keyboard Smashers (AG-116).',
+        linkLabel: 'View Jala Sarathi',
+        linkUrl: PLACEHOLDERS.JALA_SARATHI_LIVE_URL,
+      },
+      {
         title: 'Smart India Hackathon (SIH)',
         detail: 'Qualified at the institutional level.',
       },
@@ -450,7 +481,7 @@ export const profile = {
         title: 'Vignan Coding Olympiad (HackerEarth)',
         detail: 'Round 1: solved 5/7 problems · Round 2 Set 2: solved 6/8 problems.',
       },
-    ],
+    ] satisfies CodingAchievement[],
   },
   certifications: [
     {

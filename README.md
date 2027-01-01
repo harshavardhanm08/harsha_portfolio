@@ -22,35 +22,42 @@
 
 ## About
 
-I'm **Harsha Vardhan Maradana**, a B.Tech CSE–AI student at Vignan's
-Institute of Information Technology, Visakhapatnam (2024–2028), building
-towards becoming an **AI engineer** — a software engineer who ships
-reliable AI features.
+I'm **Harsha Vardhan Maradana**, a third-year B.Tech CSE (Artificial
+Intelligence) student (Semester 6, expected 2028) at Vignan's Institute
+of Information Technology, Visakhapatnam, building towards becoming an
+**AI engineer** — a software engineer who ships reliable AI features.
 
 This portfolio is itself one of the projects: instead of a static page,
 it's a scroll-driven 3D neural universe. As you scroll through Hero →
-About → Skills → Projects → Roadmap → Certifications → Contact, the
-camera flies through a neural core with orbiting skill rings, synapse
+About → Skills → Projects → Roadmap → Coding → Certifications → Contact,
+the camera flies through a neural core with orbiting skill rings, synapse
 connections, and a starfield — while every fact on the page comes from a
 single typed data file.
 
 ## Highlights
 
 - 🧠 **Neural Universe 3D background** — instanced neural core
-  (420 nodes desktop / 220 mobile), synapse connections, cursor-proximity
+  (420 nodes desktop / 200 mobile), synapse connections, cursor-proximity
   glow, 4 interactive skill orbit rings, starfield, and data-stream
   particles, built with React Three Fiber + drei + postprocessing.
 - 🎥 **Scroll-driven camera choreography** — GSAP ScrollTrigger flies
-  the camera across 7 stations with damped, cinematic motion; Framer
+  the camera across 8 stations with damped, cinematic motion; Framer
   Motion handles section reveals.
-- 🗂️ **Single-config data** — projects, skills, roadmap, certifications,
-  and profiles all live in `src/data/profile.ts`. Updating the site
-  means editing one file.
-- ⚡ **Performance & accessibility** — lazy-loaded 3D canvas after first
-  paint, capped device pixel ratio (1.75 desktop / 1.25 mobile),
-  rendering pauses when the tab is hidden, `prefers-reduced-motion`
-  respected, graceful fallback if WebGL is unavailable, and a canvas
-  fallback for weaker devices.
+- 🗂️ **Single-config data** — projects (`10+` featured), skills, AI
+  roadmap, `10+` certifications (with Stream/Grid view toggle and PDF
+  links), coding streak, and profiles all live in `src/data/profile.ts`.
+  Updating the site means editing one file.
+- 🔥 **Coding Consistency & Hackathons** — `9+ mo` ongoing daily DSA
+  streak across **LeetCode** and **CodeChef** with an inside-scrollable
+  **Apr–Dec** streak calendar (`9-Month Daily Problem-Solving Streak`),
+  paired with an inside-scrollable **Hackathons & Olympiads** card
+  featuring **1st Place — AGENTRON Hackathon 2K26** (linking directly to
+  Jala Sarathi), SIH, Supersus, and Vignan Coding Olympiad highlights.
+- ⚡ **Performance & accessibility** — mounted immediately behind the
+  preloader so the scene animates from frame one, capped device pixel
+  ratio (1.75 desktop / 1.25 mobile), rendering pauses when the tab is
+  hidden, `prefers-reduced-motion` respected, and a graceful fallback
+  canvas if WebGL is unavailable.
 - 📱 **Fully responsive** — mobile-tuned node counts, touch-friendly
   layout, and sticky-header-aware smooth scrolling with active-section
   tracking.
@@ -61,6 +68,7 @@ single typed data file.
 
 | Project | What it is | Stack | Links |
 | --- | --- | --- | --- |
+| **Jala Sarathi** | Voice-first Telugu/Tenglish/English companion for Andhra Pradesh fisherfolk — one voice agent with Marine, Market, and Fisheries Governance specialists, live marine guidance, labelled demo fish prices, voice tickets, officer review, and SOS guidance | Next.js, TypeScript, Tailwind CSS, Sarvam AI, Gemini, Open-Meteo, PWA, Vercel | [Live](https://jala-sarathi.vercel.app/) · [GitHub](https://github.com/harshavardhanm08/jala-sarathi) · [Demo](https://youtu.be/IOtC5HUy1-U) |
 | **Harxora StudyAI** | RAG study assistant — upload PDFs, get streamed answers with exact page citations, quiz yourself from your own notes | Python, FastAPI, Gemini, RAG, Embeddings, SQLite, Docker | [Live](https://harxora-studyai.onrender.com) · [GitHub](https://github.com/harshavardhanm08/harxora-studyai) |
 | **Edu2Employ** | Placement platform connecting students, institution, industries, and faculty mentors | Next.js, TypeScript, PostgreSQL, Prisma, Supabase | — |
 | **PIMS** | Public Issue Management System — report and track civic issues | HTML5, CSS3, JavaScript | [Live](https://public-issue-management-system.pages.dev/) · [GitHub](https://github.com/harshavardhanm08/PIMS-Public-Issue-Management-System) |
